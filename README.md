@@ -22,9 +22,9 @@ Output: a terminal table plus Markdown and JSON reports.
 | Engine | Id (aliases) | Env var | Default model |
 |---|---|---|---|
 | ChatGPT (OpenAI) | `openai` (`chatgpt`) | `OPENAI_API_KEY` | `gpt-4o-mini` |
-| Claude (Anthropic) | `anthropic` (`claude`) | `ANTHROPIC_API_KEY` | `claude-sonnet-4-5` |
+| Claude (Anthropic) | `anthropic` (`claude`) | `ANTHROPIC_API_KEY` | `claude-sonnet-5-5` |
 | Perplexity | `perplexity` | `PERPLEXITY_API_KEY` | `sonar` (also try `sonar-pro`) |
-| **Grok (xAI API)** | `grok` (`xai`) | `XAI_API_KEY` | `grok-4` |
+| **Grok (xAI API)** | `grok` (`xai`) | `XAI_API_KEY` | `grok-4.7` |
 
 Engines without a key are skipped with a warning; the run continues. Keys are only read from the environment and are never logged or written to reports.
 
@@ -35,10 +35,10 @@ Grok runs through the official [xAI API](https://docs.x.ai/) (`https://api.x.ai/
 ```bash
 export XAI_API_KEY=...   # create one at https://console.x.ai
 ai-visibility-check --brand "Acme CRM" --category "CRM software" --engines grok
-ai-visibility-check --brand "Acme CRM" --engines grok --model-grok grok-3-mini   # override the model id
+ai-visibility-check --brand "Acme CRM" --engines grok --model-grok grok-4.3   # override the model id
 ```
 
-Alternatives such as `grok-3` and `grok-3-mini` can be passed with `--model-grok` if model ids change. Claude works the same way: `--model-anthropic` accepts any current Anthropic model id.
+Current official ids include `grok-4.7` (default), `grok-4.6`, `grok-4.5`, and `grok-4.3`. The legacy `grok-4` alias still routes, but new projects should use a current id. Claude works the same way: `--model-anthropic` accepts any current Anthropic model id (try `claude-haiku-5-5` for a cheaper check).
 
 ## Install
 
@@ -122,7 +122,7 @@ JSON (stable shape):
       "citations": [{"url": "https://example.com", "source": "api"}],
       "excerpt": "1. HubSpot ... 2. Acme CRM ...",
       "error": null,
-      "model": "grok-4"
+      "model": "grok-4.7"
     }
   ]
 }

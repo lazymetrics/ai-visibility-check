@@ -23,7 +23,7 @@ OPENAI_RESPONSE = {
     "choices": [{"message": {"role": "assistant", "content": LIST_TEXT}}],
 }
 ANTHROPIC_RESPONSE = {
-    "model": "claude-sonnet-4-5",
+    "model": "claude-sonnet-5-5",
     "content": [{"type": "text", "text": NO_BRAND_TEXT}],
 }
 PERPLEXITY_RESPONSE = {
@@ -33,7 +33,7 @@ PERPLEXITY_RESPONSE = {
     "search_results": [{"title": "C", "url": "https://example.com/c"}],
 }
 XAI_RESPONSE = {
-    "model": "grok-4",
+    "model": "grok-4.7",
     "choices": [{"message": {"content": LIST_TEXT}}],
 }
 

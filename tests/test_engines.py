@@ -16,7 +16,7 @@ def test_grok_url_headers_and_parse(mock_http):
     assert str(req.url) == "https://api.x.ai/v1/chat/completions"
     assert req.headers["authorization"] == "Bearer test-key"
     body = json.loads(req.content)
-    assert body["model"] == "grok-4"
+    assert body["model"] == "grok-4.7"
     assert body["messages"][0]["role"] == "system"
     assert body["messages"][1] == {"role": "user", "content": "best CRM"}
     assert "HubSpot" in answer.text

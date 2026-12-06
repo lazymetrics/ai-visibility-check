@@ -13,7 +13,7 @@ class AnthropicEngine(Engine):
     label = "Claude (Anthropic)"
     env_var = "ANTHROPIC_API_KEY"
     endpoint = "https://api.anthropic.com/v1/messages"
-    default_model = "claude-sonnet-4-5"
+    default_model = "claude-sonnet-5-5"
 
     def headers(self) -> dict[str, str]:
         return {
