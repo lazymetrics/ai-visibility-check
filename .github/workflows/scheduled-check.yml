@@ -1,0 +1,34 @@
+# Example: run an AI visibility check weekly and keep the reports as artifacts.
+# Adjust the cron, brand and queries for your project. All four API keys are optional
+# repository secrets; engines without a key are skipped.
+name: Scheduled AI visibility check
+
+on:
+  workflow_dispatch:
+    inputs:
+      brand:
+        description: Brand to check
+        required: false
+        default: ""
+      category:
+        description: Category (used if no queries file exists)
+        required: false
+        default: ""
+  # schedule:                      # uncomment and adjust to enable
+  #   - cron: "0 7 * * 1"          # Mondays 07:00 UTC
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./.github/actions/ai-visibility-check
+        with:
+          brand: ${{ inputs.brand || vars.AIVC_BRAND || 'Acme' }}
+          category: ${{ inputs.category || vars.AIVC_CATEGORY }}
+          queries-file: ${{ hashFiles('queries.txt') != '' && 'queries.txt' || '' }}
+          package: .
+          openai-api-key: ${{ secrets.OPENAI_API_KEY }}
+          anthropic-api-key: ${{ secrets.ANTHROPIC_API_KEY }}
+          perplexity-api-key: ${{ secrets.PERPLEXITY_API_KEY }}
+          xai-api-key: ${{ secrets.XAI_API_KEY }}

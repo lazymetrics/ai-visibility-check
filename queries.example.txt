@@ -1,0 +1,6 @@
+# One buyer-intent query per line. Blank lines and # comments are ignored.
+best CRM for small teams
+top CRM tools 2026
+which CRM should a startup use
+HubSpot alternatives for small business
+most recommended sales pipeline software

@@ -1,0 +1,84 @@
+name: AI visibility check
+description: Check whether ChatGPT, Claude, Perplexity and Grok (xAI API) name your brand.
+author: LazyMetrics
+
+inputs:
+  brand:
+    description: Brand or product name to look for.
+    required: true
+  queries-file:
+    description: Path to a text file with one query per line.
+    required: false
+    default: ""
+  category:
+    description: Category used to auto-generate queries when no queries file is given.
+    required: false
+    default: ""
+  engines:
+    description: "Comma-separated engines (openai,anthropic,perplexity,grok). Default: all with keys."
+    required: false
+    default: ""
+  package:
+    description: pip requirement to install (use "." to install from the checked-out repo).
+    required: false
+    default: ai-visibility-check
+  python-version:
+    description: Python version.
+    required: false
+    default: "3.12"
+  artifact-name:
+    description: Name of the uploaded report artifact.
+    required: false
+    default: ai-visibility-report
+  openai-api-key:
+    description: Optional OpenAI API key (pass from secrets).
+    required: false
+    default: ""
+  anthropic-api-key:
+    description: Optional Anthropic API key (pass from secrets).
+    required: false
+    default: ""
+  perplexity-api-key:
+    description: Optional Perplexity API key (pass from secrets).
+    required: false
+    default: ""
+  xai-api-key:
+    description: Optional xAI API key for Grok (pass from secrets).
+    required: false
+    default: ""
+
+runs:
+  using: composite
+  steps:
+    - uses: actions/setup-python@v5
+      with:
+        python-version: ${{ inputs.python-version }}
+    - name: Install
+      shell: bash
+      env:
+        PACKAGE: ${{ inputs.package }}
+      run: pip install "$PACKAGE"
+    - name: Run check
+      shell: bash
+      env:
+        OPENAI_API_KEY: ${{ inputs.openai-api-key }}
+        ANTHROPIC_API_KEY: ${{ inputs.anthropic-api-key }}
+        PERPLEXITY_API_KEY: ${{ inputs.perplexity-api-key }}
+        XAI_API_KEY: ${{ inputs.xai-api-key }}
+        BRAND: ${{ inputs.brand }}
+        QUERIES_FILE: ${{ inputs.queries-file }}
+        CATEGORY: ${{ inputs.category }}
+        ENGINES: ${{ inputs.engines }}
+      run: |
+        args=(--brand "$BRAND" --out ai-visibility-report.md --json ai-visibility-report.json)
+        [ -n "$QUERIES_FILE" ] && args+=(--queries "$QUERIES_FILE")
+        [ -n "$CATEGORY" ] && args+=(--category "$CATEGORY")
+        [ -n "$ENGINES" ] && args+=(--engines "$ENGINES")
+        ai-visibility-check "${args[@]}"
+        cat ai-visibility-report.md >> "$GITHUB_STEP_SUMMARY"
+    - uses: actions/upload-artifact@v4
+      with:
+        name: ${{ inputs.artifact-name }}
+        path: |
+          ai-visibility-report.md
+          ai-visibility-report.json
